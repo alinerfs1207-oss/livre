@@ -406,6 +406,19 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
   display:block;
 }
 </style>
+
+<style id="cookie-consent-styles">
+#cookie-consent[hidden]{display:none!important}
+#cookie-consent{position:fixed;z-index:1000;left:18px;right:18px;bottom:18px;max-width:1050px;margin:0 auto;padding:22px 24px;background:#1A1209;color:#FAF8F5;border:1px solid rgba(228,202,158,.22);box-shadow:0 16px 48px rgba(10,8,6,.32);display:flex;align-items:center;justify-content:space-between;gap:24px}
+#cookie-consent p{font-size:.88rem;line-height:1.5;color:rgba(250,248,245,.78);margin-top:6px}
+#cookie-consent a{color:#E4CA9E;text-decoration:underline}
+.cookie-actions{display:flex;gap:10px;flex-shrink:0}
+.cookie-actions button,#cookie-preferences{font:600 .68rem 'Jost',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cookie-actions button{padding:12px 16px;border:1px solid #CEAA6A;background:transparent;color:#FAF8F5}
+.cookie-actions #cookie-accept{background:#B88A45;color:#1A1209}
+#cookie-preferences{border:0;background:none;color:inherit;text-decoration:underline;padding:0}
+@media(max-width:650px){#cookie-consent{left:10px;right:10px;bottom:10px;padding:18px;display:block} .cookie-actions{margin-top:16px} .cookie-actions button{flex:1;padding:12px 8px}}
+</style>
 </head>
 <body>
 
@@ -834,6 +847,8 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
       <div class="foot-links">
         <a href="https://pay.kiwify.com.br/jSSu3yI" target="_blank" rel="noopener">Comprar</a>
         <a href="https://www.instagram.com/alinefrancalz" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://alinefrancalz.com.br/privacidade">Privacidade</a>
+        <button id="cookie-preferences" type="button">Preferências de cookies</button>
       </div>
     </div>
   </div>
@@ -852,7 +867,34 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
   </div>
 </div>
 
+
+<div id="cookie-consent" role="dialog" aria-label="Preferências de cookies" hidden>
+  <div><strong>Você escolhe como usar cookies.</strong><p>O Pixel da Meta ajuda a medir anúncios e pode personalizar publicidade. Ele só será carregado se você aceitar. Você pode mudar essa escolha depois em “Preferências de cookies”. <a href="https://alinefrancalz.com.br/privacidade" target="_blank" rel="noopener">Leia a política de privacidade</a>.</p></div>
+  <div class="cookie-actions"><button id="cookie-reject" type="button">Recusar</button><button id="cookie-accept" type="button">Aceitar publicidade</button></div>
+</div>
+
 <script>
+
+// Consentimento para Pixel de publicidade — só carregar após aceite explícito.
+const metaPixelId = '1059053439932375';
+const consentKey = 'metaAdsCookieConsent';
+const consentBanner = document.getElementById('cookie-consent');
+function loadMetaPixel() {
+  if (window.fbq) { window.fbq('consent', 'grant'); return; }
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('consent','grant');
+  window.fbq('init',metaPixelId);
+  window.fbq('track','PageView');
+  window.fbq('track','ViewContent',{content_name:'Livre — O Guia do Desapego Emocional',content_type:'product'});
+}
+function closeCookieBanner(){if(consentBanner)consentBanner.hidden=true;}
+function openCookiePreferences(){if(consentBanner)consentBanner.hidden=false;}
+document.getElementById('cookie-accept')?.addEventListener('click',()=>{localStorage.setItem(consentKey,'accepted');closeCookieBanner();loadMetaPixel();});
+document.getElementById('cookie-reject')?.addEventListener('click',()=>{localStorage.setItem(consentKey,'rejected');if(window.fbq)window.fbq('consent','revoke');closeCookieBanner();});
+document.getElementById('cookie-preferences')?.addEventListener('click',openCookiePreferences);
+if(localStorage.getItem(consentKey)==='accepted'){closeCookieBanner();loadMetaPixel();}
+else if(consentBanner){consentBanner.hidden=false;}
+
 // Nav scroll behaviour
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
