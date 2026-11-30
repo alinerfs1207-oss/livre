@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Obrigada pela sua compra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:     #0A0806;
+  --walnut:    #2E1E0F;
+  --sienna:    #5A3D22;
+  --bronze:    #B88A45;
+  --gold:      #CEAA6A;
+  --champagne: #E4CA9E;
+  --parchment: #F0E6D6;
+  --ivory:     #FAF8F5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--ivory);
+  color: var(--walnut);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── TOP SECTION ── */
+.top {
+  width: 100%;
+  background: var(--walnut);
+  padding: 48px 24px 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.check-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon svg { width: 36px; height: 36px; }
+
+.top h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 500;
+  color: var(--champagne);
+  line-height: 1.2;
+}
+
+.top p {
+  font-size: 15px;
+  color: rgba(228,202,158,0.75);
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+/* ── ACESSO ── */
+.access-card {
+  width: 100%;
+  max-width: 580px;
+  background: var(--parchment);
+  margin: 32px auto 0;
+  border-radius: 12px;
+  padding: 28px 24px;
+  border: 1px solid var(--champagne);
+  text-align: center;
+}
+
+.access-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--walnut);
+  margin-bottom: 10px;
+}
+
+.access-card p {
+  font-size: 14px;
+  color: var(--sienna);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.access-btn {
+  display: inline-block;
+  background: var(--walnut);
+  color: var(--champagne);
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.access-btn:hover { background: var(--sienna); }
+
+/* ── UPSELL SECTION ── */
+.upsell-section {
+  width: 100%;
+  max-width: 580px;
+  margin: 24px auto 48px;
+  padding: 0 16px;
+}
+
+.upsell-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--walnut);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.upsell-card {
+  background: var(--walnut);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.upsell-top {
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid rgba(206,170,106,0.2);
+}
+
+.upsell-top h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 500;
+  color: var(--champagne);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+
+.upsell-top p {
+  font-size: 14px;
+  color: rgba(228,202,158,0.75);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.upsell-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upsell-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(228,202,158,0.85);
+  line-height: 1.5;
+}
+
+.upsell-bullets li::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E1E0F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.upsell-price {
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.price-old {
+  font-size: 13px;
+  color: rgba(206,170,106,0.5);
+  text-decoration: line-through;
+}
+
+.price-new {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.price-label {
+  font-size: 12px;
+  color: rgba(228,202,158,0.6);
+  line-height: 1.4;
+}
+
+.upsell-cta {
+  padding: 0 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ============================================
+   UPSELL BUTTON — cole o HTML do Kiwify aqui
+   ou use este placeholder:
+   ============================================ */
+.btn-accept {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), #D4AF60);
+  color: var(--walnut);
+  font-family: 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-decoration: none;
+  padding: 18px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 16px rgba(184,138,69,0.4);
+}
+.btn-accept:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(184,138,69,0.5);
+}
+
+.btn-reject {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(228,202,158,0.45);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  transition: color 0.2s;
+}
+.btn-reject:hover { color: rgba(228,202,158,0.7); }
+
+@media (max-width: 480px) {
+  .upsell-top, .upsell-price, .upsell-cta { padding-left: 20px; padding-right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPO: CONFIRMAÇÃO ── -->
+<div class="top">
+  <div class="check-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#2E1E0F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+  </div>
+  <h1>Sua compra foi confirmada!</h1>
+  <p>Você vai receber um e-mail com o acesso aos seus materiais. Enquanto isso, confira uma oferta especial preparada pra você.</p>
+</div>
+
+<!-- ── ACESSO AOS MATERIAIS ── -->
+<div style="width:100%;max-width:580px;padding:0 16px;margin:28px auto 0;">
+  <div class="access-card">
+    <h2>Seus materiais estão prontos</h2>
+    <p>Acesse sua área de membros para baixar o Livre, as Cartas para Você e as 30 Âncoras. Comece pelo Livre — ele é o guia principal.</p>
+    <a href="https://app.kiwify.com.br/member-area" class="access-btn">Acessar minha área de membros</a>
+  </div>
+</div>
+
+<!-- ── UPSELL: 7 ROTINAS ── -->
+<div class="upsell-section">
+  <div style="text-align:center;margin-bottom:4px;">
+    <span class="upsell-badge">Oferta exclusiva por tempo limitado</span>
+  </div>
+
+  <div class="upsell-card">
+    <div class="upsell-top">
+      <h3>7 Rotinas de Emergência Emocional</h3>
+      <p>Protocolos de 90 segundos pra usar nos momentos em que a saudade aperta, a ansiedade aparece e você não sabe o que fazer com o que sente.</p>
+      <ul class="upsell-bullets">
+        <li>7 rotinas práticas com passo a passo claro</li>
+        <li>Protocolos pra usar mesmo sem energia ou motivação</li>
+        <li>Funciona antes de mandar mensagem, antes de verificar o perfil</li>
+        <li>Baseado em regulação emocional real, não em frases prontas</li>
+      </ul>
+    </div>
+
+    <div class="upsell-price">
+      <div>
+        <div class="price-old">De R$27,00</div>
+        <div class="price-new">R$17,00</div>
+      </div>
+      <div class="price-label">Oferta especial<br>só para quem comprou o Livre</div>
+    </div>
+
+    <div class="upsell-cta">
+      <!--
+        COLE AQUI O HTML GERADO PELO KIWIFY (Gerador de upsell).
+        O botão abaixo é apenas um placeholder visual.
+        Substitua os dois elementos abaixo pelo código copiado.
+      -->
+      <a href="COLE-AQUI-O-LINK-DO-CHECKOUT-COM-SRC=UPSELL" class="btn-accept">
+        Sim, eu quero as 7 Rotinas por R$17,00!
+      </a>
+      <a href="https://app.kiwify.com.br/member-area" class="btn-reject">
+        Não, prefiro ir para minha área de membros
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Se quiser que o botão de recusar vá para a área de membros via JS
+document.querySelectorAll('.btn-reject').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    // Troca pela URL real de recusa gerada pelo Kiwify
+    if (!btn.href || btn.href.includes('COLE')) {
+      e.preventDefault();
+      window.location.href = 'https://app.kiwify.com.br/member-area';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
