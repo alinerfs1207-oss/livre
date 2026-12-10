@@ -418,6 +418,17 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
 #cookie-preferences{border:0;background:none;color:inherit;text-decoration:underline;padding:0}
 @media(max-width:650px){#cookie-consent{left:10px;right:10px;bottom:10px;padding:18px;display:block} .cookie-actions{margin-top:16px} .cookie-actions button{flex:1;padding:12px 8px}}
 </style>
+
+<style id="proof-styles">
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px;margin:48px auto 0}
+.proof-card{background:#fff;border:1px solid rgba(184,138,69,.22);border-radius:4px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:16px}
+.proof-hl{font-family:var(--serif);font-size:1.35rem;line-height:1.3;color:var(--fg)}
+.proof-msg{background:#F3EEE4;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:.88rem;line-height:1.6;color:var(--fg-muted);font-weight:300}
+.proof-src{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.proof-note{max-width:680px;margin:28px auto 0;text-align:center;font-size:.8rem;color:var(--fg-muted);line-height:1.6}
+.pricing-grid.one{grid-template-columns:1fr;max-width:440px}
+@media(max-width:900px){.proof-grid{grid-template-columns:1fr;max-width:520px}}
+</style>
 </head>
 <body>
 
@@ -499,6 +510,34 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
     <div class="id-close">
       <p class="id-close-q">O que você está sentindo<br>tem um nome.<br>É o processo do desapego.<br>E ele precisa de estrutura.</p>
     </div>
+  </div>
+</section>
+
+<!-- ══════════════ PROOF ══════════════ -->
+<section class="sec">
+  <div class="w">
+    <div class="col tc">
+      <div class="eyebrow" style="justify-content:center">Quem já está atravessando</div>
+      <h2 class="d2" style="margin-top:14px">Mensagens de leitoras do Livre</h2>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-hl">&ldquo;O Livre está me deixando livre.&rdquo;</div>
+        <div class="proof-msg">Oi, Aline! Vim só para te agradecer. Que material maravilhoso!!! Está me ajudando demais realmente. O nome não poderia ser diferente, o Livre está me deixando livre! Estou aos poucos saindo da dependência emocional. Estou muito feliz, recomendo demais, já indiquei para várias amigas 😂</div>
+        <div class="proof-src">Mensagem de leitora</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-hl">&ldquo;Tô firme, não aceito mais migalhas de ngm.&rdquo;</div>
+        <div class="proof-msg">Que material perfeito 🤯 segui certinho tudo e deu super certo! Tô firme, não aceito mais migalhas de ngm viu! Até minha mãe percebeu minha mudança 😂 muito obrigada por isso.</div>
+        <div class="proof-src">Mensagem de leitora</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-hl">&ldquo;Parece que escreveu pra mim.&rdquo;</div>
+        <div class="proof-msg">Só passando para agradecer você! Você não tem noção o quanto o Livre tem me ajudado. Sigo passo a passo e estou me sentindo bem melhor 😭 Aquelas cartas do bônus me fizeram chorar demais, parece que escreveu pra mim. 🥺</div>
+        <div class="proof-src">Mensagem de leitora</div>
+      </div>
+    </div>
+    <p class="proof-note">Mensagens reais recebidas por WhatsApp, publicadas sem identificação. São relatos individuais e os resultados variam de pessoa para pessoa.</p>
   </div>
 </section>
 
@@ -635,7 +674,7 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
       <div class="eyebrow" style="justify-content:center;color:var(--bronze)">A oferta completa</div>
       <h2 class="d2">Tudo que você recebe</h2>
     </div>
-    <div class="pricing-grid">
+    <div class="pricing-grid one">
 
       <!-- OPÇÃO 1: Livre sozinho -->
       <div class="pc">
@@ -670,43 +709,6 @@ details[open] .fq-ic{transform:rotate(45deg);background:var(--bronze);color:var(
         </div>
       </div>
 
-      <!-- OPÇÃO 2: Bundle -->
-      <div class="pc pc-featured">
-        <div class="pc-badge">Mais escolhido</div>
-        <div class="pc-top" style="padding-top:48px">
-          <div class="pc-eyebrow">Guia + Rotinas</div>
-          <div class="pc-name">Livre<br><span style="font-size:1rem;font-weight:300;color:rgba(228,202,158,.55)">+ bônus + 7 Rotinas</span></div>
-          <div class="pc-price" style="color:var(--gold)">R$&nbsp;57</div>
-          <div class="pc-price-label">pagamento único</div>
-        </div>
-        <div class="pc-items">
-          <div class="oi">
-            <div class="oi-icon">Guia</div>
-            <div class="oi-info"><h4>Livre</h4><p>O guia principal com as seis fases, exercícios e ferramentas.</p></div>
-          </div>
-          <div class="oi">
-            <div class="oi-icon">+1</div>
-            <div class="oi-info"><h4>Cartas Pra Você</h4><p>Apoio para os momentos de saudade e instabilidade emocional.</p></div>
-          </div>
-          <div class="oi">
-            <div class="oi-icon">+2</div>
-            <div class="oi-info"><h4>30 Âncoras</h4><p>Orações para quando as palavras somem e o coração precisa falar.</p></div>
-          </div>
-          <div class="oi" style="border-bottom:none;background:rgba(184,138,69,.06);border-radius:3px;padding:14px;margin-top:4px">
-            <div class="oi-icon" style="background:var(--gold);color:var(--walnut)">+3</div>
-            <div class="oi-info"><h4 style="color:var(--gold)">7 Rotinas de Emergência Emocional</h4><p>Protocolos de 90 segundos para os momentos de crise, impulso de voltar ou colapso emocional.</p></div>
-          </div>
-        </div>
-        <div class="offer-cta" style="padding:28px 32px">
-          <a href="https://pay.kiwify.com.br/F8yAems" class="btn btn-gold btn-gold-lg" style="width:100%;max-width:100%;justify-content:center" target="_blank" rel="noopener">
-            Quero o pacote completo <span class="arrow">→</span>
-          </a>
-          <div class="trust-row" style="justify-content:center">
-            <span class="ti on-dark" style="color:rgba(228,202,158,.4);border-color:rgba(228,202,158,.1)">Acesso imediato</span>
-            <span class="ti on-dark" style="color:rgba(228,202,158,.4);border-color:rgba(228,202,158,.1)">Cartão · Pix · Boleto</span>
-          </div>
-        </div>
-      </div>
 
     </div>
   </div>
@@ -827,6 +829,13 @@ document.getElementById('cookie-reject')?.addEventListener('click',()=>{localSto
 document.getElementById('cookie-preferences')?.addEventListener('click',openCookiePreferences);
 if(localStorage.getItem(consentKey)==='accepted'){closeCookieBanner();loadMetaPixel();}
 else if(consentBanner){consentBanner.hidden=false;}
+
+// Medir cliques nos botoes de compra (so dispara se o pixel foi carregado apos o aceite)
+document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.fbq) window.fbq('track', 'InitiateCheckout', {content_name: 'Livre', value: 39.90, currency: 'BRL'});
+  });
+});
 
 // Nav scroll behaviour
 const nav = document.getElementById('nav');
